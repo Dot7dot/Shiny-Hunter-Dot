@@ -43,6 +43,7 @@ body {
   overflow-x: hidden;
 }
 body.locked { overflow: hidden; }
+body.locked > .top, body.locked > .grid-wrap, body.locked > .no-result, body.locked > .foot { display: none; }
 button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; touch-action: manipulation; }
 button:disabled { opacity: .4; cursor: default; }
 a { color: inherit; touch-action: manipulation; }

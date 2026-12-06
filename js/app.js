@@ -528,9 +528,10 @@ function route() {
     SV.hidden = true;
     refreshTiles();
     applyFilter();
-    if (!wasHome || navigated) requestAnimationFrame(() => scrollTo(0, homeScroll));
   }
-  document.body.classList.toggle('locked', !(HV.hidden && SV.hidden));
+  const locked = !(HV.hidden && SV.hidden);
+  document.body.classList.toggle('locked', locked);
+  if (!locked) scrollTo(0, homeScroll); // 回到首頁時還原格子的捲動位置
 }
 addEventListener('hashchange', () => { navigated = true; route(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeTopLayer(); });
