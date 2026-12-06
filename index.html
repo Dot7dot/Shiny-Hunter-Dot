@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>Shiny Hunter 色違計數器</title>
+  <meta name="description" content="色違寶可夢遭遇次數計數器：每個版本、每隻寶可夢分開計算，附連鎖計數與機率。">
+  <meta name="theme-color" content="#1f4fff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1a66" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Shiny Hunter">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top" id="top">
+    <div class="top-row">
+      <h1 class="brand">Shiny Hunter
+        <svg class="brand-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c1 6 4 9 11 11-7 2-10 5-11 11-1-6-4-9-11-11C8 10 11 7 12 1z"/></svg>
+      </h1>
+      <button class="icon-btn" id="statsBtn" aria-label="資料庫">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="4.5" height="9" rx="2"/><rect x="9.75" y="3" width="4.5" height="18" rx="2"/><rect x="16.5" y="8" width="4.5" height="13" rx="2"/></svg>
+      </button>
+      <button class="icon-btn" id="menuBtn" aria-label="備份選單">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>
+      </button>
+    </div>
+    <button class="game-pill" id="gameBtn" aria-haspopup="dialog"></button>
+    <div class="search">
+      <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="go"
+             placeholder="搜尋編號或名稱：25、皮卡丘、Pikachu">
+      <button class="search-clear" id="qClear" aria-label="清除搜尋" hidden>✕</button>
+    </div>
+    <nav class="chips" id="genNav" aria-label="世代"></nav>
+  </header>
+
+  <main id="grid" class="grid-wrap"></main>
+  <p class="no-result" id="noResult" hidden></p>
+  <footer class="foot">
+    寶可夢名稱與圖片資料來自 <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokéAPI</a>。
+    計數只存在這台裝置的瀏覽器裡，記得用右上角 ⋯ 定期匯出備份。
+  </footer>
+
+  <section id="huntView" class="view" hidden aria-live="polite"></section>
+  <section id="statsView" class="view" hidden></section>
+  <div id="layers"></div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <input type="file" id="fileJson" accept=".json,application/json" hidden>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
